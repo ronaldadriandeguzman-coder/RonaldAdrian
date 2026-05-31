@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronald Adrian Gabriel De Guzman | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            border-radius: 0 0 16px 16px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content Layout */
+        main {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border);
+            margin-left: 10px;
+        }
+
+        /* Profile Summary */
+        .summary-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Timeline / Experience */
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+            margin-bottom: 30px;
+            transition: border-color 0.3s;
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--accent);
+        }
+
+        .job-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .company-date {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .task-list {
+            list-style-type: none;
+        }
+
+        .task-list li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .task-list li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Sidebar / Skills & Education */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-badge {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent);
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        .edu-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .edu-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .edu-meta {
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Ronald Adrian Gabriel De Guzman</h1>
+            <div class="title">Technical Support Specialist & IT Administrator</div>
+            <div class="contact-info">
+                <span>📍 Tagaytay City, Cavite</span>
+                <span>📞 09524830730</span>
+                <span>✉️ <a href="mailto:ronaldadrian.deguzman@gmail.com">ronaldadrian.deguzman@gmail.com</a></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="summary-card">
+            <p>Detail-oriented Technical Support Specialist with extensive experience in diagnosing and resolving hardware and software issues in a fast-paced environment. Proven ability to assist users with remote access tools and provide effective customer service, ensuring satisfaction and quick resolutions.</p>
+        </div>
+
+        <main>
+            <!-- Left Column: Experience -->
+            <div class="main-column">
+                <section id="experience">
+                    <h2>Work Experience</h2>
+
+                    <div class="timeline-item">
+                        <div class="job-title">Data Annotator</div>
+                        <div class="company-date">
+                            <span>Innodata Knowledge Services, Inc.</span>
+                            <span>March 2026 - Present</span>
+                        </div>
+                        <ul class="task-list">
+                            <li>Reviewed and labeled online content to ensure accuracy and compliance with quality standards.</li>
+                            <li>Contributed to the development of AI training datasets, enhancing data quality for machine learning applications.</li>
+                            <li>Provided constructive feedback to optimize annotation guidelines and processes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="job-title">Subject Matter Expert (SME)</div>
+                        <div class="company-date">
+                            <span>Accenture - Project: Best Buy Totaltech</span>
+                            <span>April 2025 - December 2025</span>
+                        </div>
+                        <ul class="task-list">
+                            <li>Led remote diagnostics and remediation for complex Tier 2 issues, improving resolution times by ~25%.</li>
+                            <li>Served as a key escalation point for critical customer concerns, achieving a high satisfaction rate.</li>
+                            <li>Guided frontline agents in addressing issues related to subscriptions and service history management effectively.</li>
+                            <li>Mentored junior agents on advanced troubleshooting techniques, enhancing team capability.</li>
+                            <li>Facilitated smooth communication with third-party service providers, ensuring timely and efficient customer service.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="job-title">IT Customer Service Representative</div>
+                        <div class="company-date">
+                            <span>Accenture - Project: Best Buy Totaltech</span>
+                            <span>January 2023 - January 2025</span>
+                        </div>
+                        <ul class="task-list">
+                            <li>Diagnosed and resolved complex technical issues for ~100 customers daily, enhancing operational efficiency.</li>
+                            <li>Utilized remote access tools to troubleshoot client devices, reducing in-person visits by ~40%.</li>
+                            <li>Managed support tickets through the internal CRM system, ensuring comprehensive documentation for future reference.</li>
+                            <li>Addressed customer concerns through effective communication, resulting in a ~90% satisfaction rate.</li>
+                            <li>Coordinated field service appointments with third-party technicians, ensuring timely assistance and problem resolution.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="job-title">IT Administrator</div>
+                        <div class="company-date">
+                            <span>Panay Andok's Corporation</span>
+                            <span>January 2021 - July 2022</span>
+                        </div>
+                        <ul class="task-list">
+                            <li>Collaborated with vendors to source replacement components, resolving complex hardware issues efficiently.</li>
+                            <li>Increased inter-department communication and data sharing, promoting smoother IT operations.</li>
+                            <li>Monitored system performance and optimized IT infrastructures to increase operational reliability.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="job-title">Technical Support Engineer</div>
+                        <div class="company-date">
+                            <span>Andok's Litson Corporation</span>
+                            <span>October 2015 - December 2020</span>
+                        </div>
+                        <ul class="task-list">
+                            <li>Assessed network servers and security layers to improve system integrity and performance.</li>
+                            <li>Upgraded hardware and software to enhance functionality and security of IT assets.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="job-title">IT Assistant</div>
+                        <div class="company-date">
+                            <span>Will Decena and Associates Incorporated</span>
+                            <span>May 2014 - November 2014</span>
+                        </div>
+                        <ul class="task-list">
+                            <li>Provided maintenance and repairs for system units, ensuring minimal downtime across multiple sites.</li>
+                            <li>Managed network connections and servers, enhancing operational continuity during project execution.</li>
+                        </ul>
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- Right Column: Skills & Education -->
+            <div class="sidebar-column">
+                <section id="skills">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-container">
+                        <span class="skill-badge">Technical Support</span>
+                        <span class="skill-badge">IT Operations Support</span>
+                        <span class="skill-badge">Windows OS</span>
+                        <span class="skill-badge">macOS</span>
+                        <span class="skill-badge">SaaS Tools</span>
+                        <span class="skill-badge">Troubleshooting</span>
+                        <span class="skill-badge">Network Setup</span>
+                        <span class="skill-badge">Remote Access Tools</span>
+                        <span class="skill-badge">Ticketing Systems</span>
+                        <span class="skill-badge">Service Desk</span>
+                        <span class="skill-badge">IT Documentation</span>
+                        <span class="skill-badge">Customer Communication</span>
+                        <span class="skill-badge">Problem Solving</span>
+                    </div>
+                </section>
+
+                <section id="education">
+                    <h2>Education</h2>
+                    <div class="edu-card">
+                        <div class="edu-title">Bachelor of Science in Information Technology</div>
+                        <div class="edu-meta">Rogationist College | 2010 - 2014</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Ronald Adrian Gabriel De Guzman. Built with clean HTML & CSS.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
